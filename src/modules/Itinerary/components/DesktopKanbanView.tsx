@@ -59,6 +59,7 @@ import { getKanbanSlotMetaFlags, getSlotAttachmentsList, getSlotSuggestionString
 import { BULB_ICON } from '@/constants/thiingsIcons'
 import { useFocusInView } from '@/hooks/use-focus-in-view'
 import { CustomSlotDescription } from './CustomSlotDescription'
+import { AlternativesDrawer } from './AlternativesDrawer'
 import { usePostHog } from '@/modules/amplitude/components/PostHogProvider'
 import { POSTHOG_ACTIONS, POSTHOG_EVENTS, POSTHOG_PAGES } from '@/modules/amplitude/components/posthogEventDetails'
 import { cn } from '@/lib/utils'
@@ -3145,6 +3146,21 @@ export const KanbanEventCard = ({
                     </div>
                 )}
             </div>
+
+            {/* ─── Suggested Alternatives button ─── */}
+            {!isPillEvent && (
+                <div className="mt-1.5 px-0.5">
+                    <AlternativesDrawer
+                        slotType={kind || type}
+                        currentTitle={event.title}
+                        onSwap={(alt) => {
+                            // In a real implementation this would call an API to
+                            // update the slot data. For now we just log it.
+                            console.log('[Alternatives] Swap requested:', alt.title, 'for slot', event.slot_id)
+                        }}
+                    />
+                </div>
+            )}
 
             {/* Hover-only "Tips" chip on compact/pill cards that have AI suggestions. */}
             <AnimatePresence initial={false}>
