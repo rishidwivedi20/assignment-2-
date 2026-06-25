@@ -17,6 +17,13 @@ npm run dev
 Open the printed local URL. Any path redirects to the demo itinerary
 (`/itinerary/RIMIGO-TRIP-DEMO000001`).
 
+## Suggested Alternatives Feature
+
+Each itinerary slot (activity, restaurant, place, etc.) now has a **"✨ 3 alternatives"** button that expands an inline drawer with curated alternative options. Users can browse ratings, price tiers, tags, and **swap** an alternative in with one click — without ever leaving the itinerary view.
+
+![Suggested Alternatives](screenshots/Screenshot%202026-06-25%20173107.png)
+
+
 ## How the dummy data works
 
 There is **no server**. All "trip data" lives in one file:
